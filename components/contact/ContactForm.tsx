@@ -16,22 +16,43 @@ export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText("magdyjacob.dev@gmail.com");
+    navigator.clipboard.writeText("magdyjacob0@gmail.com");
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
+    setErrorMessage("");
 
-    // Simulate clean client-side submission with instant feedback
-    setTimeout(() => {
-      setSubmitting(false);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to send message. Please try again.");
+      }
+
       setSubmitted(true);
-    }, 600);
+    } catch (err: unknown) {
+      console.error("Form submit error:", err);
+      const msg =
+        err instanceof Error
+          ? err.message
+          : "Failed to deliver message. Please reach out directly via email.";
+      setErrorMessage(msg);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -40,17 +61,15 @@ export default function ContactForm() {
       <div className="lg:col-span-5 space-y-6">
         {/* Availability Card */}
         <div className="p-8 rounded-3xl bg-[#ffffff] border border-[#e5dfd5] shadow-sm space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 text-xs font-bold">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>Currently Available</span>
-          </div>
-
           <h2 className="text-2xl font-bold text-[#111210]">
-            Let&apos;s build something <span className="text-[#ff5b13]">impactful.</span>
+            Let&apos;s build something{" "}
+            <span className="text-[#ff5b13]">impactful.</span>
           </h2>
 
           <p className="text-xs sm:text-sm text-[#5c5850] leading-relaxed">
-            Whether you need a new public website, an enterprise dashboard interface, or consultation on Next.js frontend performance, my inbox is open.
+            Whether you need a new public website, an enterprise dashboard
+            interface, or consultation on Next.js frontend performance, my inbox
+            is open.
           </p>
 
           <div className="pt-4 border-t border-[#f0ece4] space-y-3">
@@ -60,7 +79,7 @@ export default function ContactForm() {
               </span>
               <div className="mt-1 flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#faf7f2] border border-[#e5dfd5]">
                 <span className="text-xs font-mono font-semibold text-[#111210] truncate">
-                  magdyjacob.dev@gmail.com
+                  magdyjacob0@gmail.com
                 </span>
                 <button
                   onClick={handleCopyEmail}
@@ -69,24 +88,6 @@ export default function ContactForm() {
                   {copied ? "Copied! ✓" : "Copy"}
                 </button>
               </div>
-            </div>
-
-            <div>
-              <span className="block text-[11px] text-[#8a857b] uppercase font-bold tracking-wider">
-                Location & Timezone
-              </span>
-              <p className="text-xs font-semibold text-[#111210] mt-0.5">
-                Alexandria, Egypt · Eastern European Time (UTC+2)
-              </p>
-            </div>
-
-            <div>
-              <span className="block text-[11px] text-[#8a857b] uppercase font-bold tracking-wider">
-                Expected Response
-              </span>
-              <p className="text-xs font-semibold text-emerald-700 mt-0.5">
-                Within 24 hours
-              </p>
             </div>
           </div>
         </div>
@@ -111,7 +112,7 @@ export default function ContactForm() {
             </a>
 
             <a
-              href="mailto:magdyjacob.dev@gmail.com"
+              href="mailto:magdyjacob0@gmail.com"
               className="flex items-center justify-between p-3 rounded-2xl bg-[#faf7f2] hover:bg-[#ff5b13]/10 hover:border-[#ff5b13]/40 border border-[#e5dfd5] text-xs font-semibold text-[#111210] transition-all"
             >
               <div className="flex items-center gap-2.5">
@@ -140,7 +141,9 @@ export default function ContactForm() {
                 Message Received!
               </h3>
               <p className="text-sm text-[#5c5850] max-w-md mx-auto leading-relaxed">
-                Thank you, <strong>{formData.name}</strong>. I will review your note regarding <em>{formData.projectType}</em> and reply to <strong>{formData.email}</strong> shortly.
+                Thank you, <strong>{formData.name}</strong>. I will review your
+                note regarding <em>{formData.projectType}</em> and reply to{" "}
+                <strong>{formData.email}</strong> shortly.
               </p>
               <div className="pt-4">
                 <button
@@ -167,7 +170,8 @@ export default function ContactForm() {
                   Send a Direct Message
                 </h2>
                 <p className="text-xs text-[#736e65] mt-1">
-                  Fill in your project details and I will get back to you promptly.
+                  Fill in your project details and I will get back to you
+                  promptly.
                 </p>
               </div>
 
@@ -242,7 +246,8 @@ export default function ContactForm() {
               {/* Message */}
               <div>
                 <label className="block text-xs font-bold text-[#111210] uppercase tracking-wider mb-1.5">
-                  Project Scope & Message <span className="text-[#ff5b13]">*</span>
+                  Project Scope & Message{" "}
+                  <span className="text-[#ff5b13]">*</span>
                 </label>
                 <textarea
                   required
@@ -256,22 +261,45 @@ export default function ContactForm() {
                 />
               </div>
 
+              {/* Error Notification */}
+              {errorMessage && (
+                <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-600 text-xs flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <span className="text-base font-bold">⚠️</span>
+                    <span>{errorMessage}</span>
+                  </div>
+                  <a
+                    href="mailto:magdyjacob0@gmail.com"
+                    className="font-bold underline text-red-700 hover:text-red-800"
+                  >
+                    Email Directly
+                  </a>
+                </div>
+              )}
+
               {/* Submit CTA */}
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-4 rounded-full bg-[#ff5b13] text-[#111210] font-bold text-sm tracking-wide shadow-lg hover:bg-[#ff7438] hover:shadow-xl hover:shadow-[#ff5b13]/25 transition-all duration-300 disabled:opacity-50"
+                className="w-full py-4 rounded-full bg-[#ff5b13] text-[#111210] font-bold text-sm tracking-wide shadow-lg hover:bg-[#ff7438] hover:shadow-xl hover:shadow-[#ff5b13]/25 transition-all duration-300 disabled:opacity-50 flex items-center justify-center gap-2"
               >
-                {submitting ? "Sending..." : "Submit Inquiry →"}
+                {submitting ? (
+                  <>
+                    <span className="w-4 h-4 border-2 border-[#111210] border-t-transparent rounded-full animate-spin"></span>
+                    <span>Sending Message...</span>
+                  </>
+                ) : (
+                  <span>Submit Inquiry →</span>
+                )}
               </button>
 
               <p className="text-[11px] text-[#8a857b] text-center">
                 Prefer direct communication? Email me at{" "}
                 <a
-                  href="mailto:magdyjacob.dev@gmail.com"
+                  href="mailto:magdyjacob0@gmail.com"
                   className="text-[#ff5b13] font-semibold underline"
                 >
-                  magdyjacob.dev@gmail.com
+                  magdyjacob0@gmail.com
                 </a>
               </p>
             </form>

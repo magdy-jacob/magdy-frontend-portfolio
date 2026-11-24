@@ -169,35 +169,77 @@ export default function ProjectsGallery() {
           {DESIGNS.map((design) => (
             <div
               key={design.id}
-              className="rounded-3xl bg-white border border-[#e5dfd5] overflow-hidden p-6 sm:p-7 shadow-sm hover:shadow-lg transition-all"
+              className="group rounded-3xl bg-white border border-[#e5dfd5] overflow-hidden shadow-sm hover:shadow-xl hover:border-[#ff5b13]/50 transition-all flex flex-col justify-between"
             >
-              <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#181916] mb-5">
-                <Image
-                  src={design.image}
-                  alt={design.name}
-                  fill
-                  className="object-contain"
-                />
-              </div>
-              <span className="text-[11px] font-bold text-[#ff5b13] uppercase tracking-wider">
-                {design.label}
-              </span>
-              <h3 className="text-xl font-bold text-[#111210] mt-1">
-                {design.name}
-              </h3>
-              <p className="text-xs text-[#5c5850] mt-2 leading-relaxed">
-                {design.summary}
-              </p>
-              <div className="mt-5 pt-4 border-t border-[#f0ece4] flex justify-end">
+              <div className="relative aspect-[16/10] w-full bg-[#1c1d1a] overflow-hidden p-3 sm:p-5 flex items-center justify-center">
+                <div className="relative w-full h-full rounded-xl overflow-hidden shadow-2xl border border-white/10">
+                  <Image
+                    src={design.image}
+                    alt={design.name}
+                    fill
+                    className="object-contain transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                {/* Circular Orange Arrow Button */}
                 <a
                   href={design.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#ff5b13] text-[#111210] text-xs font-bold hover:bg-[#ff7438] transition-all"
+                  aria-label={`Open ${design.name} design file in Figma`}
+                  className="absolute bottom-4 right-4 z-10 flex items-center justify-center w-11 h-11 rounded-full bg-[#ff5b13] text-[#111210] font-bold shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#ff7438]"
                 >
-                  <span>Open in Figma</span>
-                  <span>↗</span>
+                  <svg
+                    className="w-5 h-5 -rotate-45"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2.5}
+                      d="M14 5l7 7m0 0l-7 7m7-7H3"
+                    />
+                  </svg>
                 </a>
+              </div>
+
+              <div className="p-6 sm:p-8 flex flex-col flex-grow justify-between gap-4">
+                <div>
+                  <span className="text-[11px] font-bold text-[#8a857b] uppercase tracking-wider">
+                    {design.label}
+                  </span>
+                  <h3 className="text-2xl font-black text-[#111210] mt-1 group-hover:text-[#ff5b13] transition-colors">
+                    <a
+                      href={design.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 focus:outline-none"
+                    >
+                      <span>{design.name}</span>
+                      <span className="text-sm">↗</span>
+                    </a>
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#5c5850] mt-2 leading-relaxed">
+                    {design.summary}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-[#f0ece4] flex items-center justify-between">
+                  <a
+                    href={design.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#736e65] hover:text-[#ff5b13] transition-colors"
+                  >
+                    <span>View design file</span>
+                    <span className="text-xs">↗</span>
+                  </a>
+
+                  <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-[#111210]/5 text-[#736e65]">
+                    FIGMA
+                  </span>
+                </div>
               </div>
             </div>
           ))}

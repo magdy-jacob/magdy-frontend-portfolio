@@ -42,7 +42,9 @@ export default function Hero() {
 
             {/* Subtitle / Lede */}
             <p className="mt-6 text-base sm:text-lg text-[#5c5850] max-w-xl leading-relaxed">
-              A creative frontend engineer turning bold concepts into high-performance, responsive digital experiences with Next.js, React, TypeScript, and fluid animations.
+              A creative frontend engineer turning bold concepts into
+              high-performance, responsive digital experiences with Next.js,
+              React, TypeScript, and fluid animations.
             </p>
 
             {/* Action Buttons */}
@@ -93,19 +95,19 @@ export default function Hero() {
             {/* Quick Metrics Ticker */}
             <div className="mt-10 pt-6 border-t border-[#e5dfd5] w-full flex items-center justify-between text-xs text-[#736e65]">
               <div>
-                <strong className="block text-xl font-bold text-[#111210]">17+</strong>
+                <strong className="block text-xl font-bold text-[#111210]">
+                  17+
+                </strong>
                 <span>Live Projects</span>
               </div>
               <div className="h-8 w-px bg-[#e5dfd5]" />
               <div>
-                <strong className="block text-xl font-bold text-[#111210]">100%</strong>
+                <strong className="block text-xl font-bold text-[#111210]">
+                  100%
+                </strong>
                 <span>Client & Code Focus</span>
               </div>
               <div className="h-8 w-px bg-[#e5dfd5]" />
-              <div>
-                <strong className="block text-xl font-bold text-[#111210]">Alexandria</strong>
-                <span>Egypt · UTC+2</span>
-              </div>
             </div>
           </motion.div>
 
@@ -143,11 +145,17 @@ export default function Hero() {
               {/* Floating Mockup Card 1: The NINTAI Method */}
               <motion.div
                 animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                transition={{
+                  duration: 5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
                 className="absolute top-16 left-6 right-12 z-10 rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-[#181916] transform -rotate-3 hover:rotate-0 transition-transform duration-300"
               >
                 <div className="bg-[#1c1d1a] px-3 py-2 flex items-center justify-between border-b border-white/10 text-[10px] text-gray-300">
-                  <span className="font-semibold text-white">The NINTAI Method</span>
+                  <span className="font-semibold text-white">
+                    The NINTAI Method
+                  </span>
                   <span className="text-[#ff5b13]">Next.js · TS</span>
                 </div>
                 <div className="relative aspect-[16/9] w-full">
@@ -163,11 +171,18 @@ export default function Hero() {
               {/* Floating Mockup Card 2: Lovely Atelier */}
               <motion.div
                 animate={{ y: [0, 8, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                transition={{
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 1,
+                }}
                 className="absolute bottom-12 right-6 left-16 z-20 rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-[#181916] transform rotate-3 hover:rotate-0 transition-transform duration-300"
               >
                 <div className="bg-[#1c1d1a] px-3 py-2 flex items-center justify-between border-b border-white/10 text-[10px] text-gray-300">
-                  <span className="font-semibold text-white">Lovely Atelier</span>
+                  <span className="font-semibold text-white">
+                    Lovely Atelier
+                  </span>
                   <span className="text-[#ff5b13]">Supabase Demo</span>
                 </div>
                 <div className="relative aspect-[16/9] w-full">
@@ -183,7 +198,9 @@ export default function Hero() {
               {/* Bottom Code & Experience Badge */}
               <div className="absolute bottom-4 left-6 z-30 flex items-center gap-3 bg-[#111210]/95 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/15 shadow-xl text-[11px] text-white">
                 <span className="text-[#ff5b13] font-bold">&lt;/&gt;</span>
-                <span className="font-mono text-gray-300">React · Next.js · Motion</span>
+                <span className="font-mono text-gray-300">
+                  React · Next.js · Motion
+                </span>
               </div>
             </div>
           </motion.div>

@@ -19,16 +19,14 @@ export default function Footer() {
 
           <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#ff5b13] text-xs font-semibold tracking-wider uppercase mb-4">
-                <span>✦</span>
-                <span>Ready to collaborate</span>
-              </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
                 Let&apos;s Create Something{" "}
-                <span className="text-[#ff5b13] text-glow">Extraordinary</span> Together.
+                <span className="text-[#ff5b13] text-glow">Extraordinary</span>{" "}
+                Together.
               </h2>
               <p className="mt-4 text-sm sm:text-base text-[#a39e94] max-w-xl leading-relaxed">
-                Have a project in mind or looking for a dedicated frontend developer? Let&apos;s turn your visual concepts into reality.
+                Have a project in mind or looking for a dedicated frontend
+                developer? Let&apos;s turn your visual concepts into reality.
               </p>
             </div>
 
@@ -70,12 +68,10 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-sm text-[#736e65] max-w-md leading-relaxed">
-              Frontend Developer based in Alexandria, Egypt. Crafting responsive web applications, interactive design systems, and enterprise interfaces with React, Next.js, and modern CSS.
+              Frontend Developer based in Alexandria, Egypt. Crafting responsive
+              web applications, interactive design systems, and enterprise
+              interfaces with React, Next.js, and modern CSS.
             </p>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#111210] bg-[#111210]/5 px-3 py-1.5 rounded-full border border-[#111210]/10">
-              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-              <span>Based in Alexandria, Egypt (UTC+2)</span>
-            </div>
           </div>
 
           {/* Navigation Links */}
@@ -138,7 +134,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://www.linkedin.com"
+                  href="https://www.linkedin.com/in/magdyjacob"
                   target="_blank"
                   rel="noreferrer"
                   className="text-[#736e65] hover:text-[#ff5b13] transition-colors inline-flex items-center gap-1.5"
@@ -149,7 +145,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="mailto:magdyjacob.dev@gmail.com"
+                  href="mailto:magdyjacob0@gmail.com"
                   className="text-[#736e65] hover:text-[#ff5b13] transition-colors inline-flex items-center gap-1.5"
                 >
                   <span>Email Developer</span>
@@ -163,10 +159,8 @@ export default function Footer() {
         {/* Disclaimer & Bottom Bar */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#8a857b]">
           <p>
-            © {new Date().getFullYear()} Magdy Jacob. Crafted with Next.js, Tailwind CSS & Framer Motion.
-          </p>
-          <p className="text-center md:text-right max-w-xl">
-            Project media and brand assets belong to their respective owners. Code contributions and frontend architecture represent authentic client & showcase work.
+            © {new Date().getFullYear()} Magdy Jacob. Crafted with Next.js,
+            Tailwind CSS & Framer Motion.
           </p>
         </div>
       </div>
