@@ -1,0 +1,414 @@
+export interface Project {
+  id: string;
+  number: string;
+  name: string;
+  category: string;
+  image: string;
+  alt: string;
+  url: string;
+  github?: string;
+  stack: string;
+  summary: string;
+  role: string;
+  note?: string;
+  status?: string;
+  featured?: boolean;
+}
+
+export interface DesignConcept {
+  id: string;
+  name: string;
+  label: string;
+  summary: string;
+  url: string;
+  image: string;
+}
+
+export interface Experience {
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  description: string;
+  skills: string[];
+}
+
+export interface Capability {
+  number: string;
+  title: string;
+  description: string;
+  details: string[];
+}
+
+export const DEVELOPER_INFO = {
+  name: "Magdy Jacob",
+  title: "Frontend Developer & UI/UX Engineer",
+  tagline: "Crafting digital experiences with precision, motion, and thoughtful code.",
+  location: "Alexandria, Egypt",
+  status: "Available for freelance projects & full-time roles",
+  github: "https://github.com/magdy-jacob",
+  email: "magdyjacob.dev@gmail.com",
+  phone: "+20 100 000 0000",
+  bio: "Frontend developer specializing in JavaScript, TypeScript, React, and Next.js. Experienced in designing and implementing high-performance enterprise dashboards, responsive client websites, and rich interactive applications. Passionate about marrying sharp visual design with clean, accessible engineering.",
+  education: {
+    institution: "Alexandria University",
+    faculty: "Faculty of Agriculture, Agricultural Engineering",
+    period: "2023 — 2027 (Expected)",
+    degree: "Bachelor of Agricultural Engineering"
+  },
+  stats: [
+    { label: "Selected Projects", value: "17+" },
+    { label: "Years Experience", value: "2+" },
+    { label: "Enterprise & Client Builds", value: "100%" },
+    { label: "Frontend Focus", value: "React & Next" }
+  ]
+};
+
+export const PROJECTS: Project[] = [
+  {
+    id: "nintai",
+    number: "01",
+    name: "The NINTAI Method",
+    category: "Client websites",
+    image: "/images/nintai.webp",
+    alt: "NINTAI fitness website with cream background, burgundy typography and illustrated strength-training hero",
+    url: "https://www.thenintaimethod.com/",
+    stack: "Next.js · TypeScript · Tailwind CSS",
+    summary: "A personal-training and wellness website with a calm visual identity and clear routes into services and enquiries.",
+    role: "I built the original public-facing website frontend.",
+    featured: true
+  },
+  {
+    id: "viral",
+    number: "02",
+    name: "The Viral Empire",
+    category: "Client websites",
+    image: "/images/viral.webp",
+    alt: "The Viral Empire agency homepage with black and purple styling and a bold content-marketing headline",
+    url: "https://theviralempire.agency",
+    stack: "React · JavaScript · CSS · Responsive UI",
+    summary: "A media-agency website presenting short-form content, creative services and project examples.",
+    role: "I implemented the React website frontend for a referred client.",
+    note: "My work is the website implementation, not the video or advertising content displayed inside it.",
+    featured: true
+  },
+  {
+    id: "atelier",
+    number: "03",
+    name: "Lovely Atelier",
+    category: "Application demos",
+    image: "/images/atelier.webp",
+    alt: "Lovely Atelier synthetic demo catalogue, pink layout and six dress cards",
+    url: "https://atelier-lovely.vercel.app/",
+    stack: "Next.js · TypeScript · Tailwind CSS · Supabase",
+    summary: "A dress-rental management demo with catalogue, bookings, returns, payment tracking and staff roles.",
+    role: "Developed with AI assistance using Next.js, TypeScript, Tailwind CSS and Supabase.",
+    note: "Demo data. The Vercel deployment currently requires a Vercel login. Public source code is also available.",
+    status: "AI-assisted demo · Vercel login required",
+    featured: true
+  },
+  {
+    id: "micheal",
+    number: "04",
+    name: "Micheal Jacob",
+    category: "Creative portfolios",
+    image: "/images/micheal.webp",
+    alt: "Micheal Jacob video-editor portfolio, black page with large white type and selected video work",
+    url: "https://michealjacob.netlify.app/",
+    stack: "HTML5 · CSS3 · JavaScript",
+    summary: "A video-editor portfolio that brings selected work and service information into one place.",
+    role: "Frontend implementation and site customization for a creative portfolio.",
+    note: "The films, images and creative work belong to their respective creators.",
+    featured: true
+  },
+  {
+    id: "mf",
+    number: "05",
+    name: "Marketing Flash",
+    category: "Website contributions",
+    image: "/images/mf.webp",
+    alt: "Marketing Flash website preview",
+    url: "https://marketing-flash.vercel.app/",
+    stack: "React · Tailwind CSS · Responsive Design",
+    summary: "A high-energy digital agency website highlighting marketing services, case studies, and lead generation.",
+    role: "Website contribution. Frontend component layout and interactive sections.",
+    note: "Website presentation only. Displayed agency metrics and work are not independently verified."
+  },
+  {
+    id: "fady",
+    number: "06",
+    name: "Fady Adel",
+    category: "Creative portfolios",
+    image: "/images/fady.webp",
+    alt: "Fady Adel website preview",
+    url: "https://fadyadelprotfolio.netlify.app",
+    stack: "HTML5 · CSS3 · JavaScript",
+    summary: "Video-editor portfolio showcasing short-form commercials, showreels, and service information.",
+    role: "I worked on this website. Specific implementation details and responsive UI.",
+    note: "Website contribution, not ownership of the featured films or creative work."
+  },
+  {
+    id: "performa",
+    number: "07",
+    name: "Performa",
+    category: "Frontend showcases",
+    image: "/images/performa.webp",
+    alt: "Performa car-listing website with a Bentley hero photograph, white navigation and red buttons",
+    url: "https://performashowroom.netlify.app",
+    stack: "HTML5 · CSS3 · JavaScript · Interactive Showcase",
+    summary: "A car-listing frontend with vehicle presentation, specification comparisons, and promotional landing sections.",
+    role: "Frontend customization and implementation of a template-based vehicle website.",
+    note: "Frontend showcase, not a claim of a completed booking or payment backend."
+  },
+  {
+    id: "rakoty",
+    number: "08",
+    name: "Rakoty Language School",
+    category: "Frontend showcases",
+    image: "/images/rakoty.webp",
+    alt: "Rakoty school website with navy and orange type, playful illustration accents and a student photograph",
+    url: "https://rakoty.netlify.app/",
+    stack: "HTML5 · CSS3 · JavaScript · Responsive Design",
+    summary: "An information website presenting a school, its educational mission, and routes to admissions and contact.",
+    role: "Frontend implementation and customization of the school website."
+  },
+  {
+    id: "realestate",
+    number: "09",
+    name: "Real Estate Development",
+    category: "Website contributions",
+    image: "/images/realestate.webp",
+    alt: "Real Estate Development website preview",
+    url: "https://real-estate-dev-theta.vercel.app/",
+    stack: "Next.js · Tailwind CSS · Bilingual UI",
+    summary: "A video-led luxury real-estate presentation with bilingual content and property project showcases.",
+    role: "Frontend architecture and responsive interface layout.",
+    note: "Website presentation only. No claim of a complete property platform or original ownership of all media.",
+    status: "Website contribution"
+  },
+  {
+    id: "amr",
+    number: "10",
+    name: "Amr Portfolio",
+    category: "Creative portfolios",
+    image: "/images/amr.webp",
+    alt: "Amr portfolio homepage with a pale background, coral heading and portrait at a laptop",
+    url: "https://amr-cv.netlify.app/",
+    stack: "HTML5 · CSS3 · JavaScript",
+    summary: "A personal work showcase for a creative professional, with project and contact sections.",
+    role: "I created the portfolio website to help present the owner's work.",
+    note: "Website implementation only. The portfolio owner created the featured creative work."
+  },
+  {
+    id: "nofal",
+    number: "11",
+    name: "Ahmad Nofal",
+    category: "Website contributions",
+    image: "/images/nofal.webp",
+    alt: "Ahmad Nofal website preview",
+    url: "https://ahmadnofal.pro",
+    stack: "React · Modern CSS · Interactive Sections",
+    summary: "A promotional website presenting investment and education content with modern typography and sleek CTA sections.",
+    role: "Frontend contribution and responsive layout integration.",
+    note: "Website presentation and contribution only. Financial and education claims belong to the site owner."
+  },
+  {
+    id: "unigine",
+    number: "12",
+    name: "Unigine",
+    category: "Frontend showcases",
+    image: "/images/unigine.webp",
+    alt: "Unigine website preview",
+    url: "https://uniginegame.netlify.app",
+    stack: "HTML5 · CSS3 · JavaScript · Gaming UI",
+    summary: "A purple gaming landing page with tournament leaderboards and community interactive sections.",
+    role: "I worked on this landing-page website frontend.",
+    note: "A landing-page showcase, not a claim of an operating gaming or tournament platform.",
+    status: "Landing-page showcase"
+  },
+  {
+    id: "romanov",
+    number: "13",
+    name: "Romanov Store",
+    category: "Frontend showcases",
+    image: "/images/romanov.webp",
+    alt: "Romanov Store website preview",
+    url: "https://romanov-store.netlify.app",
+    stack: "HTML5 · CSS3 · JavaScript · E-Commerce UI",
+    summary: "A food-store frontend with product presentation, categorization and a sample shopping-cart interface.",
+    role: "I worked on this website frontend.",
+    note: "Practice/showcase interface. Checkout and ordering were not verified.",
+    status: "Frontend showcase"
+  },
+  {
+    id: "enserv",
+    number: "14",
+    name: "ENSERV | Sign-in Interface",
+    category: "Frontend showcases",
+    image: "/images/enserv.webp",
+    alt: "ENSERV | Sign-in Interface website preview",
+    url: "https://signinenserv.netlify.app",
+    stack: "HTML5 · CSS3 · JavaScript · Auth UI",
+    summary: "A sign-in and verification interface associated with my ENSERV enterprise frontend work.",
+    role: "Frontend interface work. Backend business logic and authentication services are not claimed.",
+    note: "This page demonstrates the sign-in UI, not a complete working HR or authentication system.",
+    status: "Interface only"
+  },
+  {
+    id: "weather",
+    number: "15",
+    name: "Weather Cloud",
+    category: "Frontend showcases",
+    image: "/images/weather.webp",
+    alt: "Weather Cloud website preview",
+    url: "https://weathercloudmain.netlify.app",
+    stack: "JavaScript · Weather API · CSS3",
+    summary: "A weather interface featuring live forecast cards with an Alexandria default meteorological view.",
+    role: "I worked on this weather interface.",
+    note: "The checked page displayed a January 2025 default. Live data and search need revalidation.",
+    status: "Live data showcase"
+  },
+  {
+    id: "developer",
+    number: "16",
+    name: "Magdy | Developer Portfolio",
+    category: "Personal portfolios",
+    image: "/images/developer.webp",
+    alt: "Magdy | Developer Portfolio website preview",
+    url: "https://magdy-jacob.netlify.app",
+    stack: "HTML5 · CSS3 · JavaScript",
+    summary: "An earlier developer portfolio and a record of previous frontend presentation work.",
+    role: "My earlier personal developer portfolio.",
+    note: "Older portfolio. Testimonials and client results shown there are not repeated as verified claims here.",
+    status: "Earlier portfolio"
+  },
+  {
+    id: "designer",
+    number: "17",
+    name: "Magdy | Design Portfolio",
+    category: "Personal portfolios",
+    image: "/images/designer.webp",
+    alt: "Magdy | Design Portfolio website preview",
+    url: "https://magdyjacob.netlify.app",
+    stack: "HTML5 · CSS3 · Visual Design",
+    summary: "An earlier personal portfolio focused on visual and social-media design compositions.",
+    role: "My earlier personal portfolio website.",
+    note: "A separate design-focused portfolio, not a client project.",
+    status: "Personal portfolio"
+  }
+];
+
+export const DESIGNS: DesignConcept[] = [
+  {
+    id: "venom-spiderman",
+    name: "Venom × Spider-Man",
+    label: "Hero Concept · Light & Dark Studies",
+    summary: "A two-variant landing-page hero study with contrasting light and dark compositions, bold editorial typography, and superhero character art balance.",
+    url: "https://www.figma.com/design/wwuuz8z2BPzB6bdkHuMATu/Spiderman-x-Venom--Hero-section-free-download--Community-?node-id=0-1",
+    image: "/images/figma-spiderman.webp"
+  },
+  {
+    id: "nike-concept",
+    name: "Nike Website Concept",
+    label: "Brand Concept · FigJam Exploration",
+    summary: "A bold neon green-and-yellow storefront concept with an asymmetric hero, dynamic product highlights, and modular sneaker collection cards.",
+    url: "https://www.figma.com/board/WtvBSaq7n0vJUKQkEHIK3r/Whiteboard---NIKE-WEBSITE?node-id=0-1",
+    image: "/images/figma-nike.webp"
+  }
+];
+
+export const TEAM_PROJECT = {
+  title: "TechTrack",
+  client: "Space Tech · Team Project",
+  period: "Jul – Oct 2025",
+  description: "A collaborative technology-learning roadmap platform built alongside frontend, UI/UX, and .NET backend teammates.",
+  highlights: [
+    "Built roadmap visualization and learning progress interfaces.",
+    "Integrated REST APIs with Axios and central React Context state.",
+    "Engineered full Arabic & English internationalization using react-i18next.",
+    "Developed interactive homepage animations and coordinated Git branch merges across the frontend team."
+  ],
+  stack: "React · Vite · Tailwind CSS · Axios · React Context · i18n",
+  github: "https://github.com/magdy-jacob/TechTrack",
+  note: "Training project, not a solo build. Backend was reported offline during review; source code is provided rather than a promised live demo."
+};
+
+export const EXPERIENCES: Experience[] = [
+  {
+    company: "ENSERV",
+    role: "Frontend Developer",
+    period: "Aug 2023 – Mar 2025",
+    location: "Remote (Egypt / Qatar)",
+    description: "Built and maintained responsive HTML, CSS, and JavaScript interfaces for an enterprise business management suite: dashboards, KPI cards, financial reports, interactive project calendars, leave requests, and multi-stage approval workflows. Collaborated with a PHP/Laravel backend engineering team.",
+    skills: ["HTML5 / CSS3", "JavaScript", "Enterprise Dashboards", "ERP / KPI UI", "Laravel API Collaboration"]
+  },
+  {
+    company: "Independent Client Work",
+    role: "Frontend Developer & UI Builder",
+    period: "2024 – Present",
+    location: "Alexandria, Egypt",
+    description: "Designed and implemented bespoke websites for individual creative professionals, personal trainers, digital agencies, and startups. Focused on fast load times, mobile-first layouts, and high-impact visual presentation.",
+    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Client Delivery"]
+  },
+  {
+    company: "Space Tech",
+    role: "Frontend Track & Team Project (TechTrack)",
+    period: "Jul – Oct 2025",
+    location: "Egypt",
+    description: "Completed intensive frontend training, culminating in the TechTrack collaborative project. Built roadmap pages, Axios API clients, Arabic/English bilingual localization, and orchestrated Git feature branches.",
+    skills: ["React", "Vite", "Axios", "i18next", "Git Teamwork"]
+  },
+  {
+    company: "Alexandria University",
+    role: "Bachelor of Agricultural Engineering",
+    period: "2023 – 2027 (Expected)",
+    location: "Alexandria, Egypt",
+    description: "Faculty of Agriculture. Developing strong analytical and problem-solving fundamentals alongside autonomous software engineering endeavors.",
+    skills: ["Engineering Fundamentals", "Analytical Problem Solving", "Systems Thinking"]
+  }
+];
+
+export const CAPABILITIES: Capability[] = [
+  {
+    number: "01",
+    title: "Next.js & React Engineering",
+    description: "Production-grade, scalable web applications built with TypeScript, App Router, and server/client component boundaries for high performance.",
+    details: ["Next.js App Router & SSR", "TypeScript Type Safety", "API Integration (REST / Axios)", "State Management & React Hooks"]
+  },
+  {
+    number: "02",
+    title: "UI/UX & Framer Motion",
+    description: "Fluid, intentional micro-interactions and smooth page transitions that elevate user engagement without hurting accessibility or FPS.",
+    details: ["Framer Motion (motion/react)", "Micro-interactions & Hover States", "Scroll-triggered Animations", "Reduced Motion Compliance"]
+  },
+  {
+    number: "03",
+    title: "Modern Tailwind & Design Systems",
+    description: "Maintainable design tokens, responsive typography scales, dark/light contrast mastery, and reusable UI components.",
+    details: ["Tailwind CSS v4 & Custom Tokens", "Mobile-First Responsive Layouts", "Dark & Warm Light Themes", "WCAG AA Accessible Contrast"]
+  },
+  {
+    number: "04",
+    title: "Enterprise Dashboards & Portals",
+    description: "Experience translating complex business data into clear, actionable interfaces with tables, status pills, charts, and approval flows.",
+    details: ["Dashboard & KPI Presentation", "Data Tables & Filters", "Multi-step Approval Flows", "Cross-team Collaboration"]
+  }
+];
+
+export const PROCESS_STEPS = [
+  {
+    number: "01",
+    title: "Discover & Architecture",
+    description: "Understanding requirements, mapping user journeys, defining component architecture, and choosing the right tech stack."
+  },
+  {
+    number: "02",
+    title: "Build & Animate",
+    description: "Writing clean, semantic, and modular code with Tailwind CSS and Framer Motion, bringing visual concepts into crisp reality."
+  },
+  {
+    number: "03",
+    title: "Optimize & Ship",
+    description: "Auditing responsive behavior across devices, tuning Core Web Vitals, testing accessibility, and deploying with confidence."
+  }
+];
