@@ -118,6 +118,23 @@ body {
   animation: pulseGlow 4s ease-in-out infinite;
 }
 
+@keyframes shine {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.animate-shine {
+  animation: shine 4s linear infinite;
+}
+
+.bg-radial-vignette {
+  background: radial-gradient(circle at center, transparent 35%, rgba(17, 18, 16, 0.85) 100%);
+}
+
 /* Smooth glass effect */
 .glass-panel {
   background: rgba(255, 255, 255, 0.85);

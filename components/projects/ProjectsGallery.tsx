@@ -5,8 +5,12 @@ import { motion, AnimatePresence } from "motion/react";
 import ProjectCard from "../ProjectCard";
 import { PROJECTS, DESIGNS, Project } from "../../data/portfolio-data";
 import Image from "next/image";
+import Card3DTilt from "../3d/Card3DTilt";
+import MagneticButton from "../3d/MagneticButton";
+import DomeGallery from "../3d/DomeGallery";
 
 export default function ProjectsGallery() {
+  const [viewMode, setViewMode] = useState<"dome" | "grid">("dome");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -78,75 +82,123 @@ export default function ProjectsGallery() {
           </div>
         </div>
 
-        {/* Category Pills */}
-        <div className="flex flex-wrap gap-2 pt-2 border-t border-[#f0ece4]">
-          {categories.map((cat) => {
-            const count =
-              cat === "All"
-                ? PROJECTS.length
-                : PROJECTS.filter((p) => p.category === cat).length;
-            const isActive = selectedCategory === cat;
+        {/* Category Pills and View Switcher */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2 border-t border-[#f0ece4]">
+          <div className="flex flex-wrap gap-2">
+            {categories.map((cat) => {
+              const count =
+                cat === "All"
+                  ? PROJECTS.length
+                  : PROJECTS.filter((p) => p.category === cat).length;
+              const isActive = selectedCategory === cat;
 
-            return (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition-all ${
-                  isActive
-                    ? "bg-[#ff5b13] text-[#111210] shadow-md font-bold scale-[1.02]"
-                    : "bg-[#faf7f2] text-[#5c5850] hover:bg-[#e5dfd5] border border-[#e5dfd5]"
-                }`}
-              >
-                <span>{cat}</span>
-                <span className={`ml-1.5 text-[10px] ${isActive ? "text-[#111210]" : "text-[#8a857b]"}`}>
-                  ({count})
-                </span>
-              </button>
-            );
-          })}
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition-all ${
+                    isActive
+                      ? "bg-[#ff5b13] text-[#111210] shadow-md font-bold scale-[1.02]"
+                      : "bg-[#faf7f2] text-[#5c5850] hover:bg-[#e5dfd5] border border-[#e5dfd5]"
+                  }`}
+                >
+                  <span>{cat}</span>
+                  <span className={`ml-1.5 text-[10px] ${isActive ? "text-[#111210]" : "text-[#8a857b]"}`}>
+                    ({count})
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* View Mode Toggle: 3D Dome vs Grid */}
+          <div className="flex items-center gap-1.5 p-1 rounded-full bg-[#111210]/5 border border-[#111210]/10 text-xs font-bold">
+            <button
+              type="button"
+              onClick={() => setViewMode("dome")}
+              className={`px-4 py-1.5 rounded-full transition-all ${
+                viewMode === "dome"
+                  ? "bg-[#111210] text-[#faf7f2] shadow-sm"
+                  : "text-[#5c5850] hover:text-[#111210]"
+              }`}
+            >
+              <span>🪐 3D Dome Gallery</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("grid")}
+              className={`px-4 py-1.5 rounded-full transition-all ${
+                viewMode === "grid"
+                  ? "bg-[#111210] text-[#faf7f2] shadow-sm"
+                  : "text-[#5c5850] hover:text-[#111210]"
+              }`}
+            >
+              <span>🗂️ Grid Archive</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Results Header Count */}
-      <div className="flex items-center justify-between text-xs text-[#736e65] px-1 font-mono">
-        <span>
-          SHOWING <strong>{filteredProjects.length}</strong> OF {PROJECTS.length} PROJECTS
-        </span>
-        {selectedCategory !== "All" && (
-          <button
-            onClick={() => setSelectedCategory("All")}
-            className="text-[#ff5b13] hover:underline"
-          >
-            Clear category filter
-          </button>
-        )}
-      </div>
-
-      {/* Projects Grid */}
-      {filteredProjects.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <AnimatePresence>
-            {filteredProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </AnimatePresence>
+      {/* 3D Dome Gallery or Grid View */}
+      {viewMode === "dome" ? (
+        <div className="space-y-6">
+          <DomeGallery projects={filteredProjects} />
+          
+          <div className="text-center pt-2">
+            <button
+              type="button"
+              onClick={() => setViewMode("grid")}
+              className="inline-flex items-center gap-2 text-xs font-bold text-[#111210] hover:text-[#ff5b13] border-b border-current transition-colors"
+            >
+              <span>Or switch to Grid Archive with all project details</span>
+              <span>↓</span>
+            </button>
+          </div>
         </div>
       ) : (
-        <div className="p-16 rounded-3xl bg-white border border-[#e5dfd5] text-center space-y-3">
-          <div className="text-3xl">🔍</div>
-          <h3 className="text-lg font-bold text-[#111210]">No projects found</h3>
-          <p className="text-xs text-[#736e65] max-w-sm mx-auto">
-            No projects matched &ldquo;{searchQuery}&rdquo;. Try another keyword like Next.js, React, or JavaScript.
-          </p>
-          <button
-            onClick={() => {
-              setSearchQuery("");
-              setSelectedCategory("All");
-            }}
-            className="mt-2 px-5 py-2 rounded-full bg-[#111210] text-[#faf7f2] text-xs font-bold"
-          >
-            Reset Filters
-          </button>
+        <div className="space-y-6">
+          {/* Results Header Count */}
+          <div className="flex items-center justify-between text-xs text-[#736e65] px-1 font-mono">
+            <span>
+              SHOWING <strong>{filteredProjects.length}</strong> OF {PROJECTS.length} PROJECTS
+            </span>
+            {selectedCategory !== "All" && (
+              <button
+                onClick={() => setSelectedCategory("All")}
+                className="text-[#ff5b13] hover:underline"
+              >
+                Clear category filter
+              </button>
+            )}
+          </div>
+
+          {/* Projects Grid */}
+          {filteredProjects.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <AnimatePresence>
+                {filteredProjects.map((project) => (
+                  <ProjectCard key={project.id} project={project} />
+                ))}
+              </AnimatePresence>
+            </div>
+          ) : (
+            <div className="p-16 rounded-3xl bg-white border border-[#e5dfd5] text-center space-y-3">
+              <div className="text-3xl">🔍</div>
+              <h3 className="text-lg font-bold text-[#111210]">No projects found</h3>
+              <p className="text-xs text-[#736e65] max-w-sm mx-auto">
+                No projects matched &ldquo;{searchQuery}&rdquo;. Try another keyword like Next.js, React, or JavaScript.
+              </p>
+              <button
+                onClick={() => {
+                  setSearchQuery("");
+                  setSelectedCategory("All");
+                }}
+                className="mt-2 px-5 py-2 rounded-full bg-[#111210] text-[#faf7f2] text-xs font-bold"
+              >
+                Reset Filters
+              </button>
+            </div>
+          )}
         </div>
       )}
 
@@ -167,81 +219,89 @@ export default function ProjectsGallery() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {DESIGNS.map((design) => (
-            <div
+            <Card3DTilt
               key={design.id}
-              className="group rounded-3xl bg-white border border-[#e5dfd5] overflow-hidden shadow-sm hover:shadow-xl hover:border-[#ff5b13]/50 transition-all flex flex-col justify-between"
+              intensity={8}
+              glareOpacity={0.16}
+              className="h-full"
             >
-              <div className="relative aspect-[16/10] w-full bg-[#1c1d1a] overflow-hidden p-3 sm:p-5 flex items-center justify-center">
-                <div className="relative w-full h-full rounded-xl overflow-hidden shadow-2xl border border-white/10">
-                  <Image
-                    src={design.image}
-                    alt={design.name}
-                    fill
-                    className="object-contain transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                {/* Circular Orange Arrow Button */}
-                <a
-                  href={design.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Open ${design.name} design file in Figma`}
-                  className="absolute bottom-4 right-4 z-10 flex items-center justify-center w-11 h-11 rounded-full bg-[#ff5b13] text-[#111210] font-bold shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#ff7438]"
-                >
-                  <svg
-                    className="w-5 h-5 -rotate-45"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2.5}
-                      d="M14 5l7 7m0 0l-7 7m7-7H3"
+              <div className="group rounded-3xl bg-white border border-[#e5dfd5] overflow-hidden shadow-sm hover:shadow-xl hover:border-[#ff5b13]/50 transition-all flex flex-col justify-between h-full">
+                <div className="relative aspect-[16/10] w-full bg-[#1c1d1a] overflow-hidden p-3 sm:p-5 flex items-center justify-center">
+                  <div className="relative w-full h-full rounded-xl overflow-hidden shadow-2xl border border-white/10">
+                    <Image
+                      src={design.image}
+                      alt={design.name}
+                      fill
+                      className="object-contain transition-transform duration-500 group-hover:scale-105"
                     />
-                  </svg>
-                </a>
-              </div>
+                  </div>
+                  {/* Circular Orange Arrow Button with Magnetic Pull */}
+                  <div className="absolute bottom-4 right-4 z-10">
+                    <MagneticButton intensity={0.35}>
+                      <a
+                        href={design.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Open ${design.name} design file in Figma`}
+                        className="flex items-center justify-center w-11 h-11 rounded-full bg-[#ff5b13] text-[#111210] font-bold shadow-lg transition-transform duration-300 hover:scale-110 hover:bg-[#ff7438]"
+                      >
+                        <svg
+                          className="w-5 h-5 -rotate-45"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2.5}
+                            d="M14 5l7 7m0 0l-7 7m7-7H3"
+                          />
+                        </svg>
+                      </a>
+                    </MagneticButton>
+                  </div>
+                </div>
 
-              <div className="p-6 sm:p-8 flex flex-col flex-grow justify-between gap-4">
-                <div>
-                  <span className="text-[11px] font-bold text-[#8a857b] uppercase tracking-wider">
-                    {design.label}
-                  </span>
-                  <h3 className="text-2xl font-black text-[#111210] mt-1 group-hover:text-[#ff5b13] transition-colors">
+                <div className="p-6 sm:p-8 flex flex-col flex-grow justify-between gap-4">
+                  <div>
+                    <span className="text-[11px] font-bold text-[#8a857b] uppercase tracking-wider">
+                      {design.label}
+                    </span>
+                    <h3 className="text-2xl font-black text-[#111210] mt-1 group-hover:text-[#ff5b13] transition-colors">
+                      <a
+                        href={design.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 focus:outline-none"
+                      >
+                        <span>{design.name}</span>
+                        <span className="text-sm">↗</span>
+                      </a>
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#5c5850] mt-2 leading-relaxed">
+                      {design.summary}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#f0ece4] flex items-center justify-between">
                     <a
                       href={design.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 focus:outline-none"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#736e65] hover:text-[#ff5b13] transition-colors"
                     >
-                      <span>{design.name}</span>
-                      <span className="text-sm">↗</span>
+                      <span>View design file</span>
+                      <span className="text-xs">↗</span>
                     </a>
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#5c5850] mt-2 leading-relaxed">
-                    {design.summary}
-                  </p>
-                </div>
 
-                <div className="pt-4 border-t border-[#f0ece4] flex items-center justify-between">
-                  <a
-                    href={design.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#736e65] hover:text-[#ff5b13] transition-colors"
-                  >
-                    <span>View design file</span>
-                    <span className="text-xs">↗</span>
-                  </a>
-
-                  <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-[#111210]/5 text-[#736e65]">
-                    FIGMA
-                  </span>
+                    <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-[#111210]/5 text-[#736e65]">
+                      FIGMA
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
+            </Card3DTilt>
           ))}
         </div>
       </div>

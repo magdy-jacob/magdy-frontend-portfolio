@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import ContactForm from "../../components/contact/ContactForm";
+import TextLoop from "../../components/3d/TextLoop";
+import BalatroBackground from "../../components/3d/BalatroBackground";
 
 export const metadata: Metadata = {
   title: "Contact | Magdy Jacob Frontend Developer",
@@ -30,19 +32,34 @@ export default function ContactPage() {
   return (
     <div className="py-10 sm:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        {/* Page Header */}
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#111210]/5 text-[#ff5b13] text-xs font-bold uppercase tracking-wider mb-4 border border-[#111210]/10">
-            <span>✦</span>
-            <span>Get in Touch</span>
+        {/* Page Header with Balatro Background & Text Loop */}
+        <div className="relative rounded-3xl overflow-hidden bg-[#111210] p-8 sm:p-14 text-white shadow-2xl border border-white/10">
+          <BalatroBackground className="absolute inset-0 z-0 opacity-40 pointer-events-none" />
+
+          <div className="relative z-10 max-w-3xl space-y-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-[#ff5b13] text-xs font-bold uppercase tracking-wider border border-white/15 backdrop-blur-md">
+              <span>✦</span>
+              <span>Direct Inquiry · Studio 2026</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
+              Let&apos;s Build Your Next <br />
+              <TextLoop
+                texts={[
+                  "High-Performance Web App",
+                  "Interactive 3D Experience",
+                  "Enterprise SaaS Dashboard",
+                  "Next.js E-Commerce Platform",
+                  "Design System & UI Library",
+                ]}
+                className="text-[#ff5b13] font-black"
+              />
+            </h1>
+
+            <p className="text-sm sm:text-base text-[#cfc8bc] max-w-2xl leading-relaxed">
+              Have a project concept, need dedicated frontend engineering, or considering a contract or full-time hire? Send a note below or reach out directly.
+            </p>
           </div>
-          <h1 className="text-4xl sm:text-6xl font-black text-[#111210] tracking-tight leading-[1]">
-            Let&apos;s Start a <br />
-            <span className="text-[#ff5b13]">Conversation.</span>
-          </h1>
-          <p className="mt-4 text-sm sm:text-base text-[#5c5850] leading-relaxed">
-            Have a project concept, need freelance frontend development, or considering a full-time hire? Send a note or reach out directly via email.
-          </p>
         </div>
 
         {/* Contact Form Section */}

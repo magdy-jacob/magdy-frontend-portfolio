@@ -5,6 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { DEVELOPER_INFO } from "../../data/portfolio-data";
+import MagneticButton from "../3d/MagneticButton";
+import Interactive3DTorus from "../3d/Interactive3DTorus";
+import DecryptedText from "../3d/DecryptedText";
+import SpecularButton from "../3d/SpecularButton";
 
 export default function Hero() {
   return (
@@ -25,9 +29,11 @@ export default function Hero() {
             {/* Top Eyebrow */}
             <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#111210]/5 border border-[#111210]/10 mb-6">
               <span className="w-2 h-2 rounded-full bg-[#ff5b13] animate-pulse"></span>
-              <span className="text-xs font-bold tracking-wider text-[#111210] uppercase">
-                Creative Studio · Frontend Engineer
-              </span>
+              <DecryptedText
+                text="CREATIVE STUDIO · FRONTEND ENGINEER"
+                speed={30}
+                className="text-xs font-bold tracking-wider text-[#111210] uppercase font-mono"
+              />
             </div>
 
             {/* Main Headline (Inspired by "MAKE IDEAS MOVE.") */}
@@ -47,49 +53,23 @@ export default function Hero() {
               React, TypeScript, and fluid animations.
             </p>
 
-            {/* Action Buttons */}
+            {/* Action Buttons with Specular Reflection & Cursor Tracking */}
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                href="/projects"
-                className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#ff5b13] text-[#111210] font-bold text-sm tracking-wide transition-all duration-300 hover:bg-[#ff7438] hover:shadow-xl hover:shadow-[#ff5b13]/30 hover:-translate-y-1 active:translate-y-0"
-              >
+              <SpecularButton href="/projects" variant="orange" size="md">
                 <span>Explore Our Work</span>
-                <svg
-                  className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2.5}
-                    d="M14 5l7 7m0 0l-7 7m7-7H3"
-                  />
-                </svg>
-              </Link>
+                <span>→</span>
+              </SpecularButton>
 
-              <a
+              <SpecularButton
                 href={DEVELOPER_INFO.github}
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center gap-3 px-6 py-4 rounded-full bg-white text-[#111210] font-semibold text-sm border border-[#e5dfd5] shadow-sm hover:border-[#111210] hover:shadow-md transition-all hover:-translate-y-0.5"
+                variant="dark"
+                size="md"
               >
-                <div className="flex items-center justify-center w-7 h-7 rounded-full bg-[#111210] text-white">
-                  <svg
-                    className="w-4 h-4"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      clipRule="evenodd"
-                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                    />
-                  </svg>
-                </div>
                 <span>GitHub Code</span>
-              </a>
+                <span className="text-xs">↗</span>
+              </SpecularButton>
             </div>
 
             {/* Quick Metrics Ticker */}
@@ -123,9 +103,14 @@ export default function Hero() {
               {/* Background Geometric Grid */}
               <div className="absolute inset-0 bg-grid-dark opacity-40 pointer-events-none" />
 
+              {/* Real 3D Interactive WebGL Torus Knot Canvas */}
+              <div className="absolute inset-0 z-0 opacity-60">
+                <Interactive3DTorus className="w-full h-full" wireframeColor={0xff5b13} particleCount={250} />
+              </div>
+
               {/* Glowing Swirling Orange Ring / Orbit */}
-              <div className="absolute -top-16 -left-16 w-96 h-96 rounded-full border-2 border-[#ff5b13]/50 -rotate-12 blur-[1px] animate-pulse-glow" />
-              <div className="absolute top-1/4 -right-20 w-80 h-80 rounded-full border border-[#ff5b13]/40 rotate-45 shadow-[0_0_50px_rgba(255,91,19,0.3)]" />
+              <div className="absolute -top-16 -left-16 w-96 h-96 rounded-full border-2 border-[#ff5b13]/50 -rotate-12 blur-[1px] animate-pulse-glow pointer-events-none" />
+              <div className="absolute top-1/4 -right-20 w-80 h-80 rounded-full border border-[#ff5b13]/40 rotate-45 shadow-[0_0_50px_rgba(255,91,19,0.3)] pointer-events-none" />
               <div className="absolute top-1/2 left-1/3 w-64 h-64 rounded-full bg-[#ff5b13]/25 blur-3xl pointer-events-none" />
 
               {/* Top Bar inside Canvas */}

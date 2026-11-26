@@ -3,6 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { DEVELOPER_INFO } from "../data/portfolio-data";
+import MagneticButton from "./3d/MagneticButton";
+import SpecularButton from "./3d/SpecularButton";
 
 export default function Footer() {
   return (
@@ -31,24 +33,21 @@ export default function Footer() {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-              <Link
-                href="/contact"
-                className="group inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#ff5b13] text-[#111210] font-bold text-sm tracking-wide transition-all duration-300 hover:bg-[#ff7438] hover:shadow-xl hover:shadow-[#ff5b13]/30 hover:-translate-y-1 active:translate-y-0"
-              >
+              <SpecularButton href="/contact" variant="orange" size="md">
                 <span>Get in Touch</span>
-                <span className="text-base transition-transform duration-300 group-hover:translate-x-1">
-                  →
-                </span>
-              </Link>
-              <a
+                <span>→</span>
+              </SpecularButton>
+
+              <SpecularButton
                 href={DEVELOPER_INFO.github}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white/10 hover:bg-white/15 text-[#faf7f2] font-semibold text-sm border border-white/15 transition-all hover:-translate-y-1"
+                variant="glass"
+                size="md"
               >
                 <span>GitHub Profile</span>
                 <span className="text-xs">↗</span>
-              </a>
+              </SpecularButton>
             </div>
           </div>
         </div>

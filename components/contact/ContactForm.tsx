@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { motion } from "motion/react";
 import { DEVELOPER_INFO } from "../../data/portfolio-data";
+import SpecularButton from "../3d/SpecularButton";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -277,21 +278,29 @@ export default function ContactForm() {
                 </div>
               )}
 
-              {/* Submit CTA */}
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full py-4 rounded-full bg-[#ff5b13] text-[#111210] font-bold text-sm tracking-wide shadow-lg hover:bg-[#ff7438] hover:shadow-xl hover:shadow-[#ff5b13]/25 transition-all duration-300 disabled:opacity-50 flex items-center justify-center gap-2"
-              >
-                {submitting ? (
-                  <>
-                    <span className="w-4 h-4 border-2 border-[#111210] border-t-transparent rounded-full animate-spin"></span>
-                    <span>Sending Message...</span>
-                  </>
-                ) : (
-                  <span>Submit Inquiry →</span>
-                )}
-              </button>
+              {/* Submit CTA with Specular Button */}
+              <div className="w-full">
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full bg-transparent border-0 p-0 focus:outline-none"
+                >
+                  <SpecularButton
+                    variant="orange"
+                    size="lg"
+                    className="w-full pointer-events-none"
+                  >
+                    {submitting ? (
+                      <>
+                        <span className="w-4 h-4 border-2 border-[#111210] border-t-transparent rounded-full animate-spin"></span>
+                        <span>Sending Message...</span>
+                      </>
+                    ) : (
+                      <span>Submit Inquiry →</span>
+                    )}
+                  </SpecularButton>
+                </button>
+              </div>
 
               <p className="text-[11px] text-[#8a857b] text-center">
                 Prefer direct communication? Email me at{" "}

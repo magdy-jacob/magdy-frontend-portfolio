@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DEVELOPER_INFO, EXPERIENCES } from "../../data/portfolio-data";
+import ScrollStack from "../../components/3d/ScrollStack";
+import SpecularButton from "../../components/3d/SpecularButton";
 
 export const metadata: Metadata = {
   title: "About | Magdy Jacob Frontend Developer",
@@ -90,127 +92,166 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* Work Experience Section */}
-        <div className="space-y-8">
+        {/* Scroll Stack: Career, Research, Education & Skills */}
+        <div className="space-y-6">
           <div>
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#ff5b13] mb-2">
               <span>✦</span>
-              <span>Career History & Background</span>
+              <span>Interactive Career Stack</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111210] tracking-tight">
-              Experience, <span className="text-[#ff5b13]">Without the Fluff.</span>
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-[#111210] tracking-tight">
+              Scroll Stack <span className="text-[#ff5b13]">Dossier.</span>
             </h2>
             <p className="text-xs sm:text-sm text-[#736e65] mt-1 max-w-xl">
-              Authentic record of company contributions, independent client contracts, and engineering training.
+              Scroll down to watch each career milestone, research training, and academic achievement stack dynamically into a deck.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6">
-            {EXPERIENCES.map((exp, idx) => (
-              <div
-                key={idx}
-                className="group p-6 sm:p-8 rounded-3xl bg-white border border-[#e5dfd5] hover:border-[#ff5b13]/50 hover:shadow-lg transition-all duration-300"
-              >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#f0ece4]">
-                  <div>
-                    <span className="text-xs font-mono font-bold text-[#ff5b13] tracking-wider uppercase">
-                      {exp.period}
-                    </span>
-                    <h3 className="text-2xl font-bold text-[#111210] group-hover:text-[#ff5b13] transition-colors mt-0.5">
-                      {exp.company}
-                    </h3>
+          <ScrollStack
+            items={[
+              {
+                title: EXPERIENCES[0].company,
+                subtitle: EXPERIENCES[0].role,
+                tag: "Enterprise Engineering",
+                period: EXPERIENCES[0].period,
+                content: (
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#ff5b13] text-[#111210]">
+                        {EXPERIENCES[0].role}
+                      </span>
+                      <span className="text-xs font-mono text-[#a39e94]">
+                        {EXPERIENCES[0].location}
+                      </span>
+                    </div>
+
+                    <p className="text-sm sm:text-base text-[#cfc8bc] leading-relaxed">
+                      {EXPERIENCES[0].description}
+                    </p>
+
+                    <div className="pt-2">
+                      <h4 className="text-xs font-mono font-bold text-[#ff5b13] uppercase mb-2">
+                        Tech Stack & Workflows
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {EXPERIENCES[0].skills.map((skill, sIdx) => (
+                          <span
+                            key={sIdx}
+                            className="px-3 py-1 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-white"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
                   </div>
-                  <div className="text-left sm:text-right">
-                    <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#111210]/5 text-[#111210]">
-                      {exp.role}
-                    </span>
-                    <span className="block text-[11px] text-[#8a857b] mt-1">
-                      {exp.location}
-                    </span>
+                ),
+              },
+              {
+                title: EXPERIENCES[1].company,
+                subtitle: EXPERIENCES[1].role,
+                tag: "Applied AI & Scientific Research",
+                period: EXPERIENCES[1].period,
+                content: (
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#ff5b13] text-[#111210]">
+                        {EXPERIENCES[1].role}
+                      </span>
+                      <span className="text-xs font-mono text-[#a39e94]">
+                        {EXPERIENCES[1].location}
+                      </span>
+                    </div>
+
+                    <p className="text-sm sm:text-base text-[#cfc8bc] leading-relaxed">
+                      {EXPERIENCES[1].description}
+                    </p>
+
+                    <div className="pt-2">
+                      <h4 className="text-xs font-mono font-bold text-[#ff5b13] uppercase mb-2">
+                        Core Competencies
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {EXPERIENCES[1].skills.map((skill, sIdx) => (
+                          <span
+                            key={sIdx}
+                            className="px-3 py-1 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-white"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
                   </div>
-                </div>
+                ),
+              },
+              {
+                title: DEVELOPER_INFO.education.institution,
+                subtitle: `${DEVELOPER_INFO.education.faculty} · ${DEVELOPER_INFO.education.degree}`,
+                tag: "Academic Foundation",
+                period: "2023 — 2027",
+                content: (
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#ff5b13] text-[#111210]">
+                        {DEVELOPER_INFO.education.faculty}
+                      </span>
+                      <span className="text-xs font-mono text-[#a39e94]">
+                        {DEVELOPER_INFO.education.degree}
+                      </span>
+                    </div>
 
-                <p className="mt-4 text-sm text-[#5c5850] leading-relaxed">
-                  {exp.description}
-                </p>
+                    <p className="text-sm sm:text-base text-[#cfc8bc] leading-relaxed">
+                      Rigorous systematic engineering education fostering mathematical reasoning, algorithmic analysis, and structured software architecture, supporting high-standard code quality and problem solving.
+                    </p>
 
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {exp.skills.map((skill, sIdx) => (
-                    <span
-                      key={sIdx}
-                      className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#faf7f2] text-[#423e37] border border-[#e5dfd5]"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Skills & Technical Matrix (Inspired by Image 3) */}
-        <div className="space-y-8">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#ff5b13] mb-2">
-              <span>✦</span>
-              <span>Technical Arsenal</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111210] tracking-tight">
-              Skills & <span className="text-[#ff5b13]">Expertise.</span>
-            </h2>
-            <p className="text-xs sm:text-sm text-[#736e65] mt-1">
-              Tools, frameworks, and workflows leveraged on a daily basis.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {skillCategories.map((cat, idx) => (
-              <div
-                key={idx}
-                className="p-6 rounded-3xl bg-white border border-[#e5dfd5] shadow-sm hover:shadow-md transition-all"
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="text-2xl">{cat.icon}</span>
-                  <h3 className="text-base font-bold text-[#111210]">{cat.title}</h3>
-                </div>
-                <ul className="space-y-2 text-xs text-[#5c5850]">
-                  {cat.skills.map((s, sIdx) => (
-                    <li key={sIdx} className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#ff5b13]"></span>
-                      <span>{s}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Education Background Section */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-[#111210] text-[#faf7f2] border border-white/10 shadow-xl relative overflow-hidden">
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 space-y-3">
-              <span className="text-xs font-mono text-[#ff5b13] uppercase tracking-wider">
-                Education Background
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
-                {DEVELOPER_INFO.education.institution}
-              </h3>
-              <p className="text-sm text-[#ff5b13] font-semibold">
-                {DEVELOPER_INFO.education.faculty} · {DEVELOPER_INFO.education.degree}
-              </p>
-              <p className="text-xs sm:text-sm text-[#a39e94] max-w-xl leading-relaxed">
-                Academic engineering education cultivating rigorous systematic problem solving, mathematical thinking, and structured project execution, complementing independent frontend software mastery.
-              </p>
-            </div>
-            <div className="lg:col-span-4 flex flex-col items-start lg:items-end justify-center">
-              <span className="text-3xl font-black text-[#ff5b13] font-mono">
-                2023 — 2027
-              </span>
-              <span className="text-xs text-[#a39e94] mt-1">Expected Graduation</span>
-            </div>
-          </div>
+                    <div className="pt-2 flex flex-wrap gap-2">
+                      <span className="px-3 py-1 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-white">
+                        Computer Science Foundations
+                      </span>
+                      <span className="px-3 py-1 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-white">
+                        Algorithmic Logic
+                      </span>
+                      <span className="px-3 py-1 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-white">
+                        Data Structures
+                      </span>
+                    </div>
+                  </div>
+                ),
+              },
+              {
+                title: "Technical Arsenal & Engineering Matrix",
+                subtitle: "Modern Frontend Stack & Tools",
+                tag: "Skill Matrix",
+                period: "2026 Ready",
+                content: (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {skillCategories.map((cat, idx) => (
+                      <div
+                        key={idx}
+                        className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-3"
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <span className="text-xl">{cat.icon}</span>
+                          <h4 className="text-sm font-bold text-white">
+                            {cat.title}
+                          </h4>
+                        </div>
+                        <ul className="space-y-1.5 text-xs text-[#a39e94]">
+                          {cat.skills.map((s, sIdx) => (
+                            <li key={sIdx} className="flex items-center gap-1.5">
+                              <span className="text-[#ff5b13]">✦</span>
+                              <span>{s}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                ),
+              },
+            ]}
+          />
         </div>
 
         {/* Honest Scope Note */}
