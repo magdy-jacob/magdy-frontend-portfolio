@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resendApiKey = process.env.RESEND_API_KEY || "re_jkbzrsUu_K3WdJz9sYWEvHSYt5uMz4sD8";
+const resendApiKey = process.env.RESEND_API_KEY;
 const receiverEmail = process.env.CONTACT_RECEIVER_EMAIL || "magdyjacob0@gmail.com";
 
 const resend = new Resend(resendApiKey);
