@@ -81,8 +81,24 @@ export const PROJECTS: Project[] = [
     featured: true,
   },
   {
-    id: "viral",
+    id: "pulseboard",
     number: "02",
+    name: "PulseBoard",
+    category: "Frontend showcases",
+    image: "/images/2-pulseboard.webp",
+    alt: "PulseBoard dark sales dashboard with KPI sparkline cards, a revenue line chart and a category bar chart",
+    url: "https://pulseboard-dashboard-ten.vercel.app/",
+    github: "https://github.com/magdy-jacob/pulseboard-dashboard",
+    stack: "Next.js · React · TypeScript · Tailwind CSS · Motion · Recharts · Three.js",
+    summary:
+      "A sales analytics dashboard with animated KPI cards, revenue charts, a searchable orders table, a drag-and-drop Kanban board, a 3D weekly revenue scene and instant Arabic/English RTL switching.",
+    role: "Designed and built as a portfolio app with AI assistance, then customized by me.",
+    note: "All data is generated demo data. There is no backend.",
+    featured: true,
+  },
+  {
+    id: "viral",
+    number: "03",
     name: "The Viral Empire",
     category: "Client websites",
     image: "/images/viral.webp",
@@ -97,7 +113,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "atelier",
-    number: "03",
+    number: "04",
     name: "Lovely Atelier",
     category: "Client websites",
     image: "/images/atelier.webp",
@@ -112,7 +128,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "micheal",
-    number: "04",
+    number: "05",
     name: "Micheal Jacob",
     category: "Creative portfolios",
     image: "/images/micheal.webp",
@@ -127,7 +143,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "mf",
-    number: "05",
+    number: "06",
     name: "Marketing Flash",
     category: "Website contributions",
     image: "/images/mf.webp",
@@ -141,7 +157,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "fady",
-    number: "06",
+    number: "07",
     name: "Fady Adel",
     category: "Creative portfolios",
     image: "/images/fady.jpg",
@@ -155,7 +171,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "performa",
-    number: "07",
+    number: "08",
     name: "Performa",
     category: "Frontend showcases",
     image: "/images/performa.webp",
@@ -169,7 +185,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "rakoty",
-    number: "08",
+    number: "09",
     name: "Rakoty Language School",
     category: "Frontend showcases",
     image: "/images/rakoty.webp",
@@ -182,7 +198,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "realestate",
-    number: "09",
+    number: "10",
     name: "Real Estate Development",
     category: "Website contributions",
     image: "/images/realestate.webp",
@@ -196,7 +212,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "amr",
-    number: "10",
+    number: "11",
     name: "Amr Portfolio",
     category: "Creative portfolios",
     image: "/images/amr.webp",
@@ -210,7 +226,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "nofal",
-    number: "11",
+    number: "12",
     name: "Ahmad Nofal",
     category: "Client websites",
     image: "/images/nofal.webp",
@@ -224,7 +240,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "unigine",
-    number: "12",
+    number: "13",
     name: "Unigine",
     category: "Frontend showcases",
     image: "/images/unigine.webp",
@@ -239,7 +255,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "romanov",
-    number: "13",
+    number: "14",
     name: "Romanov Store",
     category: "Frontend showcases",
     image: "/images/romanov.webp",
@@ -254,7 +270,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "enserv",
-    number: "14",
+    number: "15",
     name: "ENSERV | Sign-in Interface",
     category: "Frontend showcases",
     image: "/images/enserv.webp",
@@ -269,7 +285,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "weather",
-    number: "15",
+    number: "16",
     name: "Weather Cloud",
     category: "Frontend showcases",
     image: "/images/weather.webp",
@@ -284,7 +300,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "developer",
-    number: "16",
+    number: "17",
     name: "Magdy | Developer Portfolio",
     category: "Personal portfolios",
     image: "/images/developer.webp",
@@ -299,7 +315,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "designer",
-    number: "17",
+    number: "18",
     name: "Magdy | Design Portfolio",
     category: "Personal portfolios",
     image: "/images/designer.webp",
