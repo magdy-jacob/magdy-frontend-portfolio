@@ -20,7 +20,7 @@ export default function Image() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", fontSize: 34, color: "#ff5b13" }}>
-          MJ ★ Portfolio
+          MJ · Portfolio
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 108, fontWeight: 800, lineHeight: 1.05 }}>
