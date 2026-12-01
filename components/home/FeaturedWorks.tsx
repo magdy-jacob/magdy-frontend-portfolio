@@ -29,7 +29,7 @@ export default function FeaturedWorks() {
             href="/projects"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#111210] text-[#faf7f2] hover:bg-[#ff5b13] hover:text-[#111210] text-xs font-bold tracking-wide transition-all shadow-md self-start md:self-end"
           >
-            <span>Explore All 17 Projects</span>
+            <span>Explore All 18 Projects</span>
             <span>→</span>
           </Link>
         </div>
