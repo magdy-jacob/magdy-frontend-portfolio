@@ -5,6 +5,7 @@ import Footer from "../components/Footer";
 import TargetCursor from "../components/3d/TargetCursor";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://magdy-frontend-portfolio.vercel.app"),
   title: "Magdy Jacob | Frontend Developer & UI/UX Engineer",
   description:
     "Portfolio of Magdy Jacob, Frontend Developer specializing in React, Next.js, TypeScript, and modern responsive interfaces. Based in Alexandria, Egypt.",
@@ -23,7 +24,14 @@ export const metadata: Metadata = {
     title: "Magdy Jacob | Frontend Developer",
     description: "High-performance web applications and thoughtful user interfaces.",
     type: "website",
-    locale: "en_US"
+    locale: "en_US",
+    url: "/",
+    siteName: "Magdy Jacob"
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Magdy Jacob | Frontend Developer",
+    description: "High-performance web applications and thoughtful user interfaces."
   }
 };
 
