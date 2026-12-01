@@ -118,12 +118,12 @@ export const PROJECTS: Project[] = [
     category: "Client websites",
     image: "/images/atelier.webp",
     alt: "Lovely Atelier synthetic catalogue, pink layout and six dress cards",
-    url: "https://atelier-lovely.vercel.app/",
+    url: "https://atelier-management-chi.vercel.app/",
     stack: "Next.js · TypeScript · Tailwind CSS · Supabase",
     summary:
       "A dress-rental management with catalogue, bookings, returns, payment tracking and staff roles.",
     role: "Developed with AI assistance using Next.js, TypeScript, Tailwind CSS and Supabase.",
-    note: "The Vercel deployment currently requires a Vercel login. Public source code is also available.",
+    note: "Live demo with sample data. Source code is public on GitHub.",
     featured: true,
   },
   {
