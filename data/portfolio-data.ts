@@ -179,7 +179,7 @@ export const PROJECTS: Project[] = [
     category: "Creative portfolios",
     image: "/images/fady.jpg",
     alt: "Fady Adel senior video editor and motion designer portfolio, dark theme with blue 3D abstract element and Make Raw Footage Move headline",
-    url: "https://fadyadelprotfolio.netlify.app",
+    url: "https://fady-adel.vercel.app/",
     stack: "HTML5 · CSS3 · JavaScript",
     summary:
       "Video-editor portfolio showcasing short-form commercials, showreels, and service information.",
