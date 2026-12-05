@@ -333,7 +333,7 @@ export const PROJECTS: Project[] = [
     number: "19",
     name: "Half Past",
     category: "Frontend showcases",
-    image: "/images/half-past.webp",
+    image: "/images/2-half-past.webp",
     alt: "Half Past coffee website with the HALF PAST wordmark over a dark roasted-coffee hero",
     url: "https://halfpastcoffee.vercel.app/",
     github: "https://github.com/magdy-jacob/halfpastcoffee",
