@@ -288,6 +288,19 @@ export default function DomeGallery({ projects }: DomeGalleryProps) {
                       <span>↗</span>
                     </SpecularButton>
 
+                    {selectedProject.github && (
+                      <SpecularButton
+                        href={selectedProject.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        variant="glass"
+                        size="sm"
+                      >
+                        <span>View Source</span>
+                        <span>↗</span>
+                      </SpecularButton>
+                    )}
+
                     <button
                       type="button"
                       onClick={() => setSelectedProject(null)}

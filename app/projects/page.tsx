@@ -4,7 +4,7 @@ import ProjectsGallery from "../../components/projects/ProjectsGallery";
 export const metadata: Metadata = {
   title: "Projects | Magdy Jacob Frontend Portfolio",
   description:
-    "Explore 17+ client websites, application demos, creative portfolios, and frontend showcases engineered by Magdy Jacob with Next.js, React, and TypeScript.",
+    "Explore 18+ client websites, application demos, creative portfolios, and frontend showcases engineered by Magdy Jacob with Next.js, React, and TypeScript.",
 };
 
 export default function ProjectsPage() {
@@ -22,7 +22,7 @@ export default function ProjectsPage() {
             <span className="text-[#ff5b13]">Frontend Engineering.</span>
           </h1>
           <p className="mt-4 text-sm sm:text-base text-[#5c5850] leading-relaxed">
-            A complete catalog of 17+ real-world client websites, application demos, interactive showcases, and visual studies. Every entry highlights authentic implementation scope and tech stack.
+            A complete catalog of 18+ real-world client websites, application demos, interactive showcases, and visual studies. Every entry highlights authentic implementation scope and tech stack.
           </p>
         </div>
 

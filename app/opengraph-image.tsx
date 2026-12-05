@@ -34,7 +34,7 @@ export default function Image() {
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 30, color: "#b9b6ae" }}>
-          17+ live websites · Alexandria, Egypt
+          18+ live websites · Alexandria, Egypt
         </div>
       </div>
     ),

@@ -92,7 +92,7 @@ export default function Footer() {
                   href="/projects"
                   className="text-[#736e65] hover:text-[#ff5b13] transition-colors"
                 >
-                  All Projects (17+)
+                  All Projects (18+)
                 </Link>
               </li>
               <li>
