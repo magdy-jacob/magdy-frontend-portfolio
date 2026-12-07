@@ -71,7 +71,7 @@ export const PROJECTS: Project[] = [
     number: "01",
     name: "ATELIER — Premium Menswear",
     category: "Frontend showcases",
-    image: "/images/atelier-suits.webp",
+    image: "/images/1-atelier-suits.webp",
     alt: "ATELIER menswear site with a large Elegance Begins Here headline over an olive-toned tailoring store scene",
     url: "https://suits-xi.vercel.app/",
     github: "https://github.com/magdy-jacob/suits",
