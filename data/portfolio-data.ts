@@ -115,8 +115,40 @@ export const PROJECTS: Project[] = [
     featured: true,
   },
   {
-    id: "pulseboard",
+    id: "half-past",
     number: "04",
+    name: "Half Past",
+    category: "Frontend showcases",
+    image: "/images/2-half-past.webp",
+    alt: "Half Past coffee website with the HALF PAST wordmark over a dark roasted-coffee hero",
+    url: "https://halfpastcoffee.vercel.app/",
+    github: "https://github.com/magdy-jacob/halfpastcoffee",
+    stack: "Next.js · TypeScript · Tailwind CSS · GSAP · Lenis",
+    summary:
+      "A coffee-roastery site whose scenes play as scroll-scrubbed frame sequences: four AI-rendered clips cut into 101 frames each and drawn to canvas as the page scrolls.",
+    role: "Designed and built as a client demo with AI assistance; the coffee renders were generated for this build.",
+    note: "Demo build with AI-generated imagery. No real orders and no backend.",
+    status: "Demo build",
+  },
+  {
+    id: "six-and-co",
+    number: "05",
+    name: "SIX & CO",
+    category: "Frontend showcases",
+    image: "/images/1-six.webp",
+    alt: "SIX & CO coffee website with a dark editorial layout, a large americano cup, floating coffee beans and a price table",
+    url: "https://six-and-co.vercel.app/",
+    github: "https://github.com/magdy-jacob/six-and-co",
+    stack: "Next.js 16 · TypeScript · Tailwind CSS 4 · Framer Motion",
+    summary:
+      "A coffee-brand site built around a draggable cup carousel: six drinks, each with its own colour world, copy and price table.",
+    role: "Designed and built the site, including the drag, wheel and keyboard carousel.",
+    note: "Portfolio demo. Drinks, prices and contact details are sample data.",
+    featured: true,
+  },
+  {
+    id: "pulseboard",
+    number: "06",
     name: "PulseBoard",
     category: "Frontend showcases",
     image: "/images/2-pulseboard.webp",
@@ -132,7 +164,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "viral",
-    number: "05",
+    number: "07",
     name: "The Viral Empire",
     category: "Client websites",
     image: "/images/viral.webp",
@@ -147,7 +179,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "atelier",
-    number: "06",
+    number: "08",
     name: "Lovely Atelier",
     category: "Client websites",
     image: "/images/atelier.webp",
@@ -162,7 +194,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "micheal",
-    number: "07",
+    number: "09",
     name: "Micheal Jacob",
     category: "Creative portfolios",
     image: "/images/micheal.webp",
@@ -177,7 +209,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "mf",
-    number: "08",
+    number: "10",
     name: "Marketing Flash",
     category: "Website contributions",
     image: "/images/mf.webp",
@@ -191,7 +223,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "fady",
-    number: "09",
+    number: "11",
     name: "Fady Adel",
     category: "Creative portfolios",
     image: "/images/fady.jpg",
@@ -205,7 +237,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "rakoty",
-    number: "10",
+    number: "12",
     name: "Rakoty Language School",
     category: "Frontend showcases",
     image: "/images/rakoty.webp",
@@ -218,7 +250,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "realestate",
-    number: "11",
+    number: "13",
     name: "Real Estate Development",
     category: "Website contributions",
     image: "/images/realestate.webp",
@@ -232,7 +264,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "amr",
-    number: "12",
+    number: "14",
     name: "Amr Portfolio",
     category: "Creative portfolios",
     image: "/images/amr.webp",
@@ -246,7 +278,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "nofal",
-    number: "13",
+    number: "15",
     name: "Ahmad Nofal",
     category: "Client websites",
     image: "/images/nofal.webp",
@@ -260,7 +292,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "weather",
-    number: "14",
+    number: "16",
     name: "Weather Cloud",
     category: "Frontend showcases",
     image: "/images/weather.webp",
@@ -275,7 +307,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "developer",
-    number: "15",
+    number: "17",
     name: "Magdy | Developer Portfolio",
     category: "Personal portfolios",
     image: "/images/developer.webp",
@@ -290,7 +322,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "designer",
-    number: "16",
+    number: "18",
     name: "Magdy | Design Portfolio",
     category: "Personal portfolios",
     image: "/images/designer.webp",
@@ -304,24 +336,8 @@ export const PROJECTS: Project[] = [
     status: "Personal portfolio",
   },
   {
-    id: "half-past",
-    number: "17",
-    name: "Half Past",
-    category: "Frontend showcases",
-    image: "/images/2-half-past.webp",
-    alt: "Half Past coffee website with the HALF PAST wordmark over a dark roasted-coffee hero",
-    url: "https://halfpastcoffee.vercel.app/",
-    github: "https://github.com/magdy-jacob/halfpastcoffee",
-    stack: "Next.js · TypeScript · Tailwind CSS · GSAP · Lenis",
-    summary:
-      "A coffee-roastery site whose scenes play as scroll-scrubbed frame sequences: four AI-rendered clips cut into 101 frames each and drawn to canvas as the page scrolls.",
-    role: "Designed and built as a client demo with AI assistance; the coffee renders were generated for this build.",
-    note: "Demo build with AI-generated imagery. No real orders and no backend.",
-    status: "Demo build",
-  },
-  {
     id: "mj-move",
-    number: "18",
+    number: "19",
     name: "MJ Movie",
     category: "Frontend showcases",
     image: "/images/1-mj-move.webp",
@@ -333,22 +349,6 @@ export const PROJECTS: Project[] = [
     role: "I built the whole app: routing, the API layer, the sliders and the responsive layouts.",
     note: "Private repo. Film data and artwork come from TMDB.",
     status: "Personal project",
-  },
-  {
-    id: "six-and-co",
-    number: "19",
-    name: "SIX & CO",
-    category: "Frontend showcases",
-    image: "/images/1-six.webp",
-    alt: "SIX & CO coffee website with a dark editorial layout, a large americano cup, floating coffee beans and a price table",
-    url: "https://six-and-co.vercel.app/",
-    github: "https://github.com/magdy-jacob/six-and-co",
-    stack: "Next.js 16 · TypeScript · Tailwind CSS 4 · Framer Motion",
-    summary:
-      "A coffee-brand site built around a draggable cup carousel: six drinks, each with its own colour world, copy and price table.",
-    role: "Designed and built the site, including the drag, wheel and keyboard carousel.",
-    note: "Portfolio demo. Drinks, prices and contact details are sample data.",
-    featured: true,
   },
 ];
 
