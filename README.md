@@ -22,7 +22,7 @@ npm run typecheck
 npm run build
 ```
 
-Next.js App Router, TypeScript, Tailwind CSS and Motion. Routes: `/` and `/about`. The gallery contains 17 website contributions, with filters and contribution notes. TechTrack appears separately as a team-training project. Motion respects the visitor's reduced-motion setting.
+Next.js App Router, TypeScript, Tailwind CSS and Motion. Routes: `/` and `/about`. The gallery contains 19 website contributions, with filters and contribution notes. TechTrack appears separately as a team-training project. Motion respects the visitor's reduced-motion setting.
 
 Screenshots are embedded as optimized WebP data in `site/components/images/`. Project records are in `site/components/work.ts`; the interface is in `site/components/Portfolio.tsx` and styling in `site/app/globals.css`.
 
