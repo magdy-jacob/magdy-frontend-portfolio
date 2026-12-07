@@ -77,9 +77,9 @@ export const PROJECTS: Project[] = [
     github: "https://github.com/magdy-jacob/suits",
     stack: "Next.js 15 · React 19 · TypeScript · Tailwind CSS 4 · GSAP · Lenis",
     summary:
-      "A menswear tailoring site built on a scroll-scrubbed canvas sequence: 1,110 frames of a store walkthrough drawn as the page scrolls, with pinned headings, alternating editorial blocks and three different section layouts.",
-    role: "Designed and built as a portfolio demo. The brand, store, products and prices are sample content.",
-    note: "Demo build. Not a real client; no real store, orders or backend.",
+      "A menswear tailoring site built on a scroll-scrubbed canvas sequence: 1,110 AI-generated frames (Google Flow) of a store walkthrough drawn as the page scrolls, with pinned headings, alternating editorial blocks and three different section layouts.",
+    role: "Designed and built as a portfolio demo with AI assistance; the 1,110-frame sequence was generated with Google Flow. The brand, store, products and prices are sample content.",
+    note: "Demo build with AI-generated imagery. Not a real client; no real store, orders or backend.",
     status: "Demo build",
     featured: true,
   },
