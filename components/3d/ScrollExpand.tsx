@@ -103,7 +103,7 @@ export default function ScrollExpand({ children }: ScrollExpandProps) {
             {/* Metric badges */}
             <div className="mt-6 hidden md:flex items-center gap-6 text-xs text-[#a39e94] font-mono">
               <span className="flex items-center gap-2">
-                <span className="text-[#ff5b13] font-bold">18+</span> Live Projects
+                <span className="text-[#ff5b13] font-bold">19+</span> Live Projects
               </span>
               <span>·</span>
               <span className="flex items-center gap-2">
