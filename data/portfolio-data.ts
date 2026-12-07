@@ -67,8 +67,25 @@ export const DEVELOPER_INFO = {
 
 export const PROJECTS: Project[] = [
   {
-    id: "metaleaf-prism",
+    id: "atelier-suits",
     number: "01",
+    name: "ATELIER — Premium Menswear",
+    category: "Frontend showcases",
+    image: "/images/atelier-suits.webp",
+    alt: "ATELIER menswear site with a large Elegance Begins Here headline over an olive-toned tailoring store scene",
+    url: "https://suits-xi.vercel.app/",
+    github: "https://github.com/magdy-jacob/suits",
+    stack: "Next.js 15 · React 19 · TypeScript · Tailwind CSS 4 · GSAP · Lenis",
+    summary:
+      "A menswear tailoring site built on a scroll-scrubbed canvas sequence: 1,110 frames of a store walkthrough drawn as the page scrolls, with pinned headings, alternating editorial blocks and three different section layouts.",
+    role: "Designed and built as a portfolio demo. The brand, store, products and prices are sample content.",
+    note: "Demo build. Not a real client; no real store, orders or backend.",
+    status: "Demo build",
+    featured: true,
+  },
+  {
+    id: "metaleaf-prism",
+    number: "02",
     name: "MetaLeaf Prism VR",
     category: "Frontend showcases",
     image: "/images/2-metaleaf-prism.webp",
@@ -85,7 +102,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "nintai",
-    number: "02",
+    number: "03",
     name: "The NINTAI Method",
     category: "Client websites",
     image: "/images/nintai.webp",
@@ -99,7 +116,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "pulseboard",
-    number: "03",
+    number: "04",
     name: "PulseBoard",
     category: "Frontend showcases",
     image: "/images/2-pulseboard.webp",
@@ -115,7 +132,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "viral",
-    number: "04",
+    number: "05",
     name: "The Viral Empire",
     category: "Client websites",
     image: "/images/viral.webp",
@@ -130,7 +147,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "atelier",
-    number: "05",
+    number: "06",
     name: "Lovely Atelier",
     category: "Client websites",
     image: "/images/atelier.webp",
@@ -145,7 +162,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "micheal",
-    number: "06",
+    number: "07",
     name: "Micheal Jacob",
     category: "Creative portfolios",
     image: "/images/micheal.webp",
@@ -160,7 +177,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "mf",
-    number: "07",
+    number: "08",
     name: "Marketing Flash",
     category: "Website contributions",
     image: "/images/mf.webp",
@@ -174,7 +191,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "fady",
-    number: "08",
+    number: "09",
     name: "Fady Adel",
     category: "Creative portfolios",
     image: "/images/fady.jpg",
@@ -188,7 +205,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "rakoty",
-    number: "09",
+    number: "10",
     name: "Rakoty Language School",
     category: "Frontend showcases",
     image: "/images/rakoty.webp",
@@ -201,7 +218,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "realestate",
-    number: "10",
+    number: "11",
     name: "Real Estate Development",
     category: "Website contributions",
     image: "/images/realestate.webp",
@@ -215,7 +232,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "amr",
-    number: "11",
+    number: "12",
     name: "Amr Portfolio",
     category: "Creative portfolios",
     image: "/images/amr.webp",
@@ -229,7 +246,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "nofal",
-    number: "12",
+    number: "13",
     name: "Ahmad Nofal",
     category: "Client websites",
     image: "/images/nofal.webp",
@@ -243,7 +260,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "weather",
-    number: "13",
+    number: "14",
     name: "Weather Cloud",
     category: "Frontend showcases",
     image: "/images/weather.webp",
@@ -258,7 +275,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "developer",
-    number: "14",
+    number: "15",
     name: "Magdy | Developer Portfolio",
     category: "Personal portfolios",
     image: "/images/developer.webp",
@@ -273,7 +290,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "designer",
-    number: "15",
+    number: "16",
     name: "Magdy | Design Portfolio",
     category: "Personal portfolios",
     image: "/images/designer.webp",
@@ -288,7 +305,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "half-past",
-    number: "16",
+    number: "17",
     name: "Half Past",
     category: "Frontend showcases",
     image: "/images/2-half-past.webp",
@@ -304,7 +321,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "mj-move",
-    number: "17",
+    number: "18",
     name: "MJ Movie",
     category: "Frontend showcases",
     image: "/images/1-mj-move.webp",
@@ -319,7 +336,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "six-and-co",
-    number: "18",
+    number: "19",
     name: "SIX & CO",
     category: "Frontend showcases",
     image: "/images/1-six.webp",
