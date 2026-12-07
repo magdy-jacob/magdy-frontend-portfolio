@@ -29,7 +29,7 @@ export default function StaggeredMenu({ isOpen, onClose }: StaggeredMenuProps) {
 
   const navLinks = [
     { href: "/", label: "Home", subtitle: "Studio & 3D Hero Experience", num: "01" },
-    { href: "/projects", label: "Projects", subtitle: "18+ Live Works & 4 Figma Studies", num: "02" },
+    { href: "/projects", label: "Projects", subtitle: "19+ Live Works & 4 Figma Studies", num: "02" },
     { href: "/about", label: "About", subtitle: "Career, ENSERV, Education & Stack", num: "03" },
     { href: "/contact", label: "Contact", subtitle: "Direct Inquiry & Resend Mail", num: "04" },
   ];
